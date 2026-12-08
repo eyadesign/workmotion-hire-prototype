@@ -25,6 +25,7 @@ It is a real front end, not linked pictures. Every choice you make is kept and c
   - Send now, schedule the email, or create a link to share.
 - **After sending.** A timeline with dates and owners. Click any step to move the hire forward or back; the cards and deposit action follow. The hires list shows Ana's real status.
 - **Ana's side.** Ana adds her details (with checks on NIF, NISS, IBAN, ID upload and emergency contact, or "I don't have one yet"), reads the contract, and signs by typing her name. Lina's timeline then shows her as signed.
+- **2028 wild card (`/2028`).** Hiring from the team chat: the WorkMotion agent drafts and checks the contract, asks for the one real decision, refuses values outside the law, and needs a passkey to send or pay. A generic chat app, not any brand.
 - **Prototype controls.** The round button at the bottom left lets you start again, and opens the other situations in the design: several candidates, no hiring tool connected, the legal minimums panel and what Ana sees.
 
 The data is sample data. Legal rules cover Portugal only. Nothing is sent anywhere; your progress is saved in your own browser (localStorage).

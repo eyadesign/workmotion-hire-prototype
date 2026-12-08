@@ -70,7 +70,7 @@ export default function AnaView() {
                 </ol>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button className="ana-ghost" onClick={() => setReading(true)}>Read your signed contract</button>
-                  <button className="ana-ghost" onClick={() => window.print()}>Download a copy</button>
+                  <button className="ana-ghost" onClick={() => setReading(true)}>Download a copy</button>
                 </div>
               </div>
             ) : (

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { store } from './store.js';
 
 // A small, unobtrusive control for reviewers: start the story again from the beginning.
 export default function DemoBar() {
   const nav = useNavigate();
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  if (pathname === '/2028') return null;
   return (
     <div className="demo-bar" data-open={open}>
       {open ? (
@@ -26,6 +28,7 @@ export default function DemoBar() {
             <a href="/new?tool=none">No hiring tool connected</a>
             <a href="/hire/ana/terms/legal">Legal minimums panel</a>
             <a href="/hire/ana/what-ana-sees">What Ana sees</a>
+            <a href="/2028">Wild card: hiring in 2028, from team chat</a>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button className="demo-primary" onClick={() => { store.reset(); setOpen(false); nav('/new'); }}>Start again</button>

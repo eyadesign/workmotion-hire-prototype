@@ -13,6 +13,7 @@ import { store } from './store.js';
 import Persist from './Persist.jsx';
 import DemoBar from './DemoBar.jsx';
 import AnaView from './AnaView.jsx';
+import Future from './Future.jsx';
 
 // Internal links in the screens are plain <a href="/...">: turn them into client-side navigation.
 function useLinkInterceptor() {
@@ -50,7 +51,7 @@ function PreviewBar() {
   const sent = !!store.get().sent;
   return (<div className="preview-bar"><span><strong>Ana's side</strong> · {sent ? 'what Ana sees when she opens your link. Try filling it in and signing.' : 'a preview of what Ana gets after you send.'}</span><a href={sent ? '/hire/ana' : '/hire/ana/review'}>{sent ? "Back to Ana's hire" : 'Back to review'}</a></div>);
 }
-const TITLES = { '/hires': 'Hires', '/new': 'Start the hire', '/new/candidates': 'Choose who to hire', '/hire/ana/terms': "Ana's terms", '/hire/ana/terms/legal': 'Legal minimums', '/hire/ana/terms/expert': 'Ask an expert', '/hire/ana/review': 'Review and send', '/hire/ana/what-ana-sees': 'What Ana sees', '/hire/ana': "Ana's hire" };
+const TITLES = { '/2028': 'Hiring in 2028', '/hires': 'Hires', '/new': 'Start the hire', '/new/candidates': 'Choose who to hire', '/hire/ana/terms': "Ana's terms", '/hire/ana/terms/legal': 'Legal minimums', '/hire/ana/terms/expert': 'Ask an expert', '/hire/ana/review': 'Review and send', '/hire/ana/what-ana-sees': 'What Ana sees', '/hire/ana': "Ana's hire" };
 function Title() { const { pathname } = useLocation(); useEffect(() => { document.title = (TITLES[pathname] || 'WorkMotion') + ' · WorkMotion'; }, [pathname]); return null; }
 
 export default function App() {
@@ -70,6 +71,7 @@ export default function App() {
       <Route path="/hire/ana/review" element={<Review />} />
       <Route path="/hire/ana/what-ana-sees" element={<><PreviewBar /><AnaView /></>} />
       <Route path="/hire/ana" element={<Timeline />} />
+      <Route path="/2028" element={<Future />} />
       <Route path="*" element={<Navigate to="/new" replace />} />
     </Routes>
   </>);
