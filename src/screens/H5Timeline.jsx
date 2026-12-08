@@ -1,6 +1,7 @@
 /* Generated from H5-Timeline.dc.html by tools/convert.mjs. */
 import React from 'react';
 import { DCLogic } from '../runtime.jsx';
+import { store } from '../store.js';
 
 
 class Logic extends DCLogic {
@@ -24,7 +25,7 @@ renderVals() {
     linkText: 'wm.link/ana-7Fq2', copyLabel: copied ? 'Copied' : 'Copy',
     copy: () => { try { navigator.clipboard.writeText('https://wm.link/ana-7Fq2'); } catch (err) {} this.setState({ _copied: true }); },
     waitHead: md === 'link' ? 'Waiting on you' : 'Waiting on Ana',
-    waitTitle: md === 'later' ? 'Email goes out 18 Jan' : (md === 'link' ? 'Share the link with Ana' : 'Sign by 25 Jan'),
+    waitTitle: md === 'later' ? 'Email goes out ' + (() => { const w = (store.get().sent || {}).when; const d = w ? new Date(w) : null; return d && !isNaN(d) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' at ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '18 Jan'; })() : (md === 'link' ? 'Share the link with Ana' : 'Sign by 25 Jan'),
     waitSub: md === 'later' ? 'Then Ana has a week to sign. We remind her after 3 days.' : (md === 'link' ? 'We let you know when she opens it.' : "We remind her if she hasn't signed in 3 days.")
   });
   const sc = !!(this.state && this.state._sc);

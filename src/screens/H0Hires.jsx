@@ -1,6 +1,7 @@
 /* Generated from H0-Hires.dc.html by tools/convert.mjs. */
 import React from 'react';
 import { DCLogic } from '../runtime.jsx';
+import { store } from '../store.js';
 
 
 class Logic extends DCLogic {
@@ -30,7 +31,16 @@ renderVals() {
   });
 }
 _rv() {
-  const all = [{"i": "AS", "name": "Ana Silva", "role": "Senior Backend Engineer", "c": "PT", "country": "Portugal", "st": "Waiting on Ana", "grp": "others", "next": "Signs by 25 Jan", "start": "1 Mar 2027", "upd": "2 min ago", "href": "H5-Timeline.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LG", "name": "Lucía Gómez", "role": "Product Designer", "c": "ES", "country": "Spain", "st": "Draft", "grp": "draft", "next": "Terms · step 2 of 3", "start": "Apr 2027", "upd": "2 days ago", "href": "H2-Review.dc.html", "cta": "Continue", "bg": "#EEF1F5", "fg": "#5A6487"}, {"i": "PN", "name": "Piotr Nowak", "role": "QA Engineer", "c": "PL", "country": "Poland", "st": "Needs you", "grp": "you", "next": "Pay the deposit", "start": "15 Feb 2027", "upd": "1 hour ago", "href": "H5-Timeline.dc.html", "cta": "Pay deposit", "bg": "#FFFAEB", "fg": "#B54708"}, {"i": "SR", "name": "Sofia Rossi", "role": "Marketing Lead", "c": "IT", "country": "Italy", "st": "With an expert", "grp": "others", "next": "Non-compete check", "start": "1 Apr 2027", "upd": "Yesterday", "href": "H3-Wrong.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LB", "name": "Liam Byrne", "role": "Sales Manager", "c": "IE", "country": "Ireland", "st": "Scheduled", "grp": "others", "next": "Email goes out 20 Jan", "start": "3 Mar 2027", "upd": "Today", "href": "H5-Scheduled.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "ED", "name": "Emma de Vries", "role": "Data Analyst", "c": "NL", "country": "Netherlands", "st": "Active", "grp": "active", "next": "Started 4 Nov 2026", "start": "4 Nov 2026", "upd": "Last week", "href": "#", "cta": "View", "bg": "#ECFDF3", "fg": "#067647"}];
+  const all = [{"i": "AS", "name": "Ana Silva", "role": "Senior Backend Engineer", "c": "PT", "country": "Portugal", "st": "Waiting on Ana", "grp": "others", "next": "Signs by 25 Jan", "start": "1 Mar 2027", "upd": "2 min ago", "href": "/hire/ana", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LG", "name": "Lucía Gómez", "role": "Product Designer", "c": "ES", "country": "Spain", "st": "Draft", "grp": "draft", "next": "Terms · step 2 of 3", "start": "Apr 2027", "upd": "2 days ago", "href": "/hire/ana/terms", "cta": "Continue", "bg": "#EEF1F5", "fg": "#5A6487"}, {"i": "PN", "name": "Piotr Nowak", "role": "QA Engineer", "c": "PL", "country": "Poland", "st": "Needs you", "grp": "you", "next": "Pay the deposit", "start": "15 Feb 2027", "upd": "1 hour ago", "href": "/hire/ana", "cta": "Pay deposit", "bg": "#FFFAEB", "fg": "#B54708"}, {"i": "SR", "name": "Sofia Rossi", "role": "Marketing Lead", "c": "IT", "country": "Italy", "st": "With an expert", "grp": "others", "next": "Non-compete check", "start": "1 Apr 2027", "upd": "Yesterday", "href": "/hire/ana/terms/expert", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LB", "name": "Liam Byrne", "role": "Sales Manager", "c": "IE", "country": "Ireland", "st": "Scheduled", "grp": "others", "next": "Email goes out 20 Jan", "start": "3 Mar 2027", "upd": "Today", "href": "/hire/ana?sent=later", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "ED", "name": "Emma de Vries", "role": "Data Analyst", "c": "NL", "country": "Netherlands", "st": "Active", "grp": "active", "next": "Started 4 Nov 2026", "start": "4 Nov 2026", "upd": "Last week", "href": "#", "cta": "View", "bg": "#ECFDF3", "fg": "#067647"}];
+  // Ana's row follows what happened in this session
+  const sent = store.get().sent, touched = !!store.screen('terms') || !!store.screen('review');
+  const ana = all[0];
+  if (sent) {
+    const m = { now: ['Waiting on Ana', 'Signs by 25 Jan'], later: ['Scheduled', 'Email goes out ' + new Date(sent.when || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })], link: ['Link created', 'Share the link with Ana'] }[sent.method] || ['Waiting on Ana', 'Signs by 25 Jan'];
+    Object.assign(ana, { st: m[0], next: m[1], upd: 'Just now', href: '/hire/ana?sent=' + sent.method, cta: 'View', grp: 'others', bg: '#EFF4FF', fg: '#1D5BD8' });
+  } else {
+    Object.assign(ana, { st: 'Draft', next: touched ? 'Review & send · step 3 of 3' : 'Terms · step 2 of 3', upd: touched ? 'Just now' : 'Today', href: touched ? '/hire/ana/review' : '/hire/ana/terms', cta: 'Continue', grp: 'draft', bg: '#EEF1F5', fg: '#5A6487' });
+  }
   const tab = this.state.tab;
   const v = {};
   ['all', 'you', 'others', 'draft', 'active'].forEach((k) => {

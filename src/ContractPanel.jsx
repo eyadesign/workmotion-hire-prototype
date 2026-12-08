@@ -1,0 +1,82 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { terms } from './store.js';
+
+const Ic = ({ d, s = 17 }) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />
+);
+const M = ({ children }) => <mark style={{ background: '#FFF1C2', color: '#00234B', borderRadius: 4, padding: '0 3px' }}>{children}</mark>;
+
+// The contract Lina can read before sending: plain summary on every section, her agreed values highlighted.
+export default function ContractPanel({ onClose }) {
+  const t = terms();
+  const [lang, setLang] = useState('en');
+  const [closing, setClosing] = useState(false);
+  const ref = useRef(null);
+  const close = () => { setClosing(true); setTimeout(onClose, 260); };
+  useEffect(() => {
+    ref.current && ref.current.focus();
+    const k = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, []);
+  const pt = lang === 'pt';
+  const sections = [
+    ['Who employs Ana', "WorkMotion employs Ana in Portugal on Northwind's behalf. She works for Northwind day to day.",
+      pt ? <>A WorkMotion, enquanto empregador de registo, contrata a Trabalhadora para prestar trabalho para e sob a direção da <M>Northwind Labs</M>, o Cliente.</>
+        : <>WorkMotion, as employer of record, hires the Employee to perform work for and under the direction of <M>Northwind Labs</M>, the Client.</>],
+    ['Role and start', 'Senior Backend Engineer, from 1 March 2027, based in Lisbon.',
+      pt ? <>A Trabalhadora é contratada como <M>Senior Backend Engineer</M>, com efeitos a partir de <M>1 de março de 2027</M>, por tempo indeterminado. Local de trabalho habitual: <M>Lisboa</M>, com teletrabalho permitido.</>
+        : <>The Employee is hired as <M>Senior Backend Engineer</M>, with effect from <M>1 March 2027</M>, for an indefinite term. Usual place of work: <M>Lisbon</M>, with remote work allowed.</>],
+    ['Pay', '€70,000 a year before tax, paid in 14 payments.' + (t.bonus === 'add' ? ` Plus a ${t.bonusLabel} signing bonus with the first salary.` : ''),
+      pt ? <>Retribuição base anual ilíquida de <M>€70.000</M>, paga em <M>14 prestações</M>, incluindo os subsídios de férias e de Natal.</>
+        : <>Gross annual base salary of <M>€70,000</M>, paid in <M>14 instalments</M>, including the holiday and Christmas allowances.{t.bonus === 'add' ? <> A one-off signing bonus of <M>{t.bonusLabel}</M> is paid with the first salary.</> : null}</>],
+    ['Probation', t.prob === 0 ? 'No probation period.' : `${t.prob} days${t.prob === 180 ? ', the most Portuguese law allows for a technical role' : ''}.`,
+      t.prob === 0 ? <>The contract has <M>no probationary period</M>.</> : <>The first <M>{t.prob} days</M> of the contract are a probationary period, under article 112 of the Labour Code.</>],
+    ['Time and leave', `40 hours a week, ${t.leave} days of annual leave plus public holidays.`,
+      <>Normal working time is <M>40 hours</M> a week. The Employee is entitled to <M>{t.leave} working days</M> of paid annual leave each year.</>],
+    ['Health insurance', t.plan === 'None' ? 'No private health insurance. Ana uses the public health service.' : `Ana is covered by the ${t.plan} plan from her first day.`,
+      t.plan === 'None' ? <>No private health insurance is provided.</> : <>The Employee is covered by private health insurance, <M>{t.plan} plan</M>, from the start date.</>],
+    ['Non-compete', t.nc === 'approved' ? 'For 6 months after leaving, at 50% of her pay. Agreed with a WorkMotion expert.' : t.nc === 'no' ? 'No non-compete clause.' : 'Waiting for your decision. This section is added once it is agreed.',
+      t.nc === 'approved' ? <>For <M>6 months</M> after the contract ends, the Employee will not work for a direct competitor. In return she receives <M>50%</M> of her monthly base salary for that period.</>
+        : <>{t.nc === 'no' ? 'This contract has no non-compete clause.' : 'To be confirmed.'}</>],
+    ['Notice', t.notice === 'law' ? 'Set by length of service, as the Labour Code requires.' : `${t.months} months, longer than the legal minimum.`,
+      t.notice === 'law' ? <>Either party may end the contract with the notice the Labour Code sets for the Employee's <M>length of service</M>.</> : <>Either party may end the contract with <M>{t.months} months</M> of notice.</>],
+  ];
+  return (
+    <div className="cp-wrap" data-closing={closing} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <aside className="cp" role="dialog" aria-modal="true" aria-label="Ana's contract" tabIndex={-1} ref={ref}>
+        <div className="cp-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="chip" style={{ background: '#F2F4F7', color: '#3D4A66', display: 'inline-flex', alignItems: 'center', gap: 6 }}><Ic s={12} d='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>' />Draft · not sent yet</span>
+            <span style={{ flex: 1 }} />
+            <div role="radiogroup" aria-label="Language" className="cp-seg">
+              <button role="radio" aria-checked={!pt} onClick={() => setLang('en')}>English</button>
+              <button role="radio" aria-checked={pt} onClick={() => setLang('pt')}>Português</button>
+            </div>
+            <button className="cp-x" aria-label="Close panel" onClick={close}><Ic d='<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' /></button>
+          </div>
+          <h2>Ana's employment contract</h2>
+          <div className="muted" style={{ fontSize: 13.5 }}>Portuguese law · 8 sections · each with a plain summary. Highlighted values are the ones you agreed.</div>
+        </div>
+        <div className="cp-body">
+          {sections.map(([title, plain, legal], i) => (
+            <section key={i} className="cp-sec">
+              <div className="cp-n">{i + 1}</div>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontSize: 15.5, fontWeight: 600 }}>{title}</div>
+                <div className="cp-plain">{plain}</div>
+                <p className="cp-legal">{legal}</p>
+              </div>
+            </section>
+          ))}
+          <div className="muted" style={{ borderTop: '1px solid #EEF1F5', padding: '16px 0 8px', fontSize: 13 }}>Ana sees the same text in English and Portuguese, and signs the Portuguese version.</div>
+        </div>
+        <div className="cp-foot">
+          <button className="cp-ghost" onClick={() => window.print()}><Ic s={15} d='<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>' />Download PDF</button>
+          <span style={{ flex: 1 }} />
+          <button className="cp-primary" onClick={close}>Back to review</button>
+        </div>
+      </aside>
+    </div>
+  );
+}
