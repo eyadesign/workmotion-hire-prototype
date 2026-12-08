@@ -15,13 +15,16 @@ It is a real front end, not linked pictures. Every choice you make is kept and c
   - A signing bonus can be added, with an amount.
   - The non-compete goes to a WorkMotion expert: the expert "types" and replies, and you apply or remove the suggestion.
   - The cost card updates live, against the €95,000 budget.
+- **Your own non-compete.** Instead of asking an expert, Lina can set the length and pay herself. More than 24 months is blocked, and pay under 50% gets a warning.
+- **Second and 15th hires.** In the prototype controls, pick how many people Northwind has hired in Portugal before. From the second hire on, every term comes from the Portugal playbook and is already accepted.
 - **Legal minimums.** A side panel that can be dragged to either side of the screen.
 - **Review and send.**
   - Everything you agreed, with where each value came from.
   - Read the full contract in a side panel, in English or Portuguese, with a plain summary of each section.
   - Preview what Ana sees.
   - Send now, schedule the email, or create a link to share.
-- **After sending.** A timeline with dates and owners. The hires list shows Ana's real status.
+- **After sending.** A timeline with dates and owners. Click any step to move the hire forward or back; the cards and deposit action follow. The hires list shows Ana's real status.
+- **Ana's side.** Ana adds her details (with checks on NIF, NISS, IBAN, ID upload and emergency contact, or "I don't have one yet"), reads the contract, and signs by typing her name. Lina's timeline then shows her as signed.
 - **Prototype controls.** The round button at the bottom left lets you start again, and opens the other situations in the design: several candidates, no hiring tool connected, the legal minimums panel and what Ana sees.
 
 The data is sample data. Legal rules cover Portugal only. Nothing is sent anywhere; your progress is saved in your own browser (localStorage).

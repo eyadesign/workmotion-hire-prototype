@@ -13,6 +13,14 @@ export default function DemoBar() {
           <strong>Prototype</strong>
           <span>Your choices are saved in this browser. Start again to replay Lina's hire from the beginning.</span>
           <div className="demo-links">
+            <span>Hires in Portugal before Ana</span>
+            <div role="radiogroup" aria-label="Hires in Portugal before Ana" className="demo-seg">
+              {[['first', 'None'], ['second', '1'], ['many', '14']].map(([k, l]) => (
+                <button key={k} role="radio" aria-checked={(store.get().experience || 'first') === k} onClick={() => { const sc = { ...store.get().screens }; delete sc.terms; delete sc.review; store.set({ experience: k, screens: sc, expert: 'none' }); setOpen(false); nav('/new'); }}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="demo-links">
             <span>Other situations in the design</span>
             <a href="/new/candidates">Several candidates in Personio</a>
             <a href="/new?tool=none">No hiring tool connected</a>

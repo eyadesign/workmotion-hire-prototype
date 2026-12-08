@@ -7,17 +7,23 @@ const Ic = ({ d, s = 17 }) => (
 const M = ({ children }) => <mark style={{ background: '#FFF1C2', color: '#00234B', borderRadius: 4, padding: '0 3px' }}>{children}</mark>;
 
 // The contract Lina can read before sending: plain summary on every section, her agreed values highlighted.
-export default function ContractPanel({ onClose }) {
+export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana Silva', onSign }) {
   const t = terms();
   const [lang, setLang] = useState('en');
   const [closing, setClosing] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [justSigned, setJustSigned] = useState(false);
+  const canSign = agree && typed.trim().toLowerCase() === signer.trim().toLowerCase();
   const ref = useRef(null);
   const close = () => { setClosing(true); setTimeout(onClose, 260); };
   useEffect(() => {
     ref.current && ref.current.focus();
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     const k = (e) => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', k);
-    return () => document.removeEventListener('keydown', k);
+    return () => { document.removeEventListener('keydown', k); document.documentElement.style.overflow = prev; };
   }, []);
   const pt = lang === 'pt';
   const sections = [
@@ -36,8 +42,8 @@ export default function ContractPanel({ onClose }) {
       <>Normal working time is <M>40 hours</M> a week. The Employee is entitled to <M>{t.leave} working days</M> of paid annual leave each year.</>],
     ['Health insurance', t.plan === 'None' ? 'No private health insurance. Ana uses the public health service.' : `Ana is covered by the ${t.plan} plan from her first day.`,
       t.plan === 'None' ? <>No private health insurance is provided.</> : <>The Employee is covered by private health insurance, <M>{t.plan} plan</M>, from the start date.</>],
-    ['Non-compete', t.nc === 'approved' ? 'For 6 months after leaving, at 50% of her pay. Agreed with a WorkMotion expert.' : t.nc === 'no' ? 'No non-compete clause.' : 'Waiting for your decision. This section is added once it is agreed.',
-      t.nc === 'approved' ? <>For <M>6 months</M> after the contract ends, the Employee will not work for a direct competitor. In return she receives <M>50%</M> of her monthly base salary for that period.</>
+    ['Non-compete', t.nc === 'manual' ? `For ${t.ncMonths} months after leaving, at ${t.ncPay}% of her pay.` : t.nc === 'approved' ? 'For 6 months after leaving, at 50% of her pay. Agreed with a WorkMotion expert.' : t.nc === 'no' ? 'No non-compete clause.' : 'Waiting for your decision. This section is added once it is agreed.',
+      t.nc === 'manual' ? <>For <M>{t.ncMonths} months</M> after the contract ends, the Employee will not work for a direct competitor. In return she receives <M>{t.ncPay}%</M> of her monthly base salary for that period.</> : t.nc === 'approved' ? <>For <M>6 months</M> after the contract ends, the Employee will not work for a direct competitor. In return she receives <M>50%</M> of her monthly base salary for that period.</>
         : <>{t.nc === 'no' ? 'This contract has no non-compete clause.' : 'To be confirmed.'}</>],
     ['Notice', t.notice === 'law' ? 'Set by length of service, as the Labour Code requires.' : `${t.months} months, longer than the legal minimum.`,
       t.notice === 'law' ? <>Either party may end the contract with the notice the Labour Code sets for the Employee's <M>length of service</M>.</> : <>Either party may end the contract with <M>{t.months} months</M> of notice.</>],
@@ -47,7 +53,7 @@ export default function ContractPanel({ onClose }) {
       <aside className="cp" role="dialog" aria-modal="true" aria-label="Ana's contract" tabIndex={-1} ref={ref}>
         <div className="cp-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="chip" style={{ background: '#F2F4F7', color: '#3D4A66', display: 'inline-flex', alignItems: 'center', gap: 6 }}><Ic s={12} d='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>' />Draft · not sent yet</span>
+            <span className="chip" style={{ background: '#F2F4F7', color: '#3D4A66', display: 'inline-flex', alignItems: 'center', gap: 6 }}><Ic s={12} d='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>' />{mode === 'review' ? 'Draft · not sent yet' : mode === 'signed' || justSigned ? 'Signed' : 'Ready to sign'}</span>
             <span style={{ flex: 1 }} />
             <div role="radiogroup" aria-label="Language" className="cp-seg">
               <button role="radio" aria-checked={!pt} onClick={() => setLang('en')}>English</button>
@@ -55,8 +61,8 @@ export default function ContractPanel({ onClose }) {
             </div>
             <button className="cp-x" aria-label="Close panel" onClick={close}><Ic d='<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' /></button>
           </div>
-          <h2>Ana's employment contract</h2>
-          <div className="muted" style={{ fontSize: 13.5 }}>Portuguese law · 8 sections · each with a plain summary. Highlighted values are the ones you agreed.</div>
+          <h2>{mode === 'review' ? "Ana's employment contract" : 'Your employment contract'}</h2>
+          <div className="muted" style={{ fontSize: 13.5 }}>Portuguese law · 8 sections · each with a plain summary. {mode === 'review' ? 'Highlighted values are the ones you agreed.' : 'Highlighted values are the terms agreed for you.'}</div>
         </div>
         <div className="cp-body">
           {sections.map(([title, plain, legal], i) => (
@@ -69,13 +75,29 @@ export default function ContractPanel({ onClose }) {
               </div>
             </section>
           ))}
-          <div className="muted" style={{ borderTop: '1px solid #EEF1F5', padding: '16px 0 8px', fontSize: 13 }}>Ana sees the same text in English and Portuguese, and signs the Portuguese version.</div>
+          <div className="muted" style={{ borderTop: '1px solid #EEF1F5', padding: '16px 0 8px', fontSize: 13 }}>{mode === 'signed' || justSigned ? <>Signed electronically by {signer}. Countersigned by Northwind Labs and WorkMotion.</> : 'Ana sees the same text in English and Portuguese, and signs the Portuguese version.'}</div>
         </div>
+        {mode === 'sign' && !justSigned ? (
+          <div className="cp-sign">
+            <label className="cp-check"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span>I've read the contract and agree to its terms</span></label>
+            <label className="cp-name"><span>Type your full name to sign</span><input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={signer} /></label>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span className="muted" style={{ fontSize: 12.5, flex: 1 }}>Your typed name is a qualified electronic signature, valid in Portugal. You get a signed copy by email.</span>
+              <button className="cp-primary" disabled={!canSign} onClick={() => { setJustSigned(true); onSign && onSign(); }}>Sign contract</button>
+            </div>
+          </div>
+        ) : justSigned ? (
+          <div className="cp-sign" style={{ background: '#ECFDF3' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#067647', fontWeight: 600 }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Signed. A copy is on its way to your email.</div>
+            <button className="cp-primary" onClick={close} style={{ alignSelf: 'flex-end' }}>See what happens next</button>
+          </div>
+        ) : (
         <div className="cp-foot">
           <button className="cp-ghost" onClick={() => window.print()}><Ic s={15} d='<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>' />Download PDF</button>
           <span style={{ flex: 1 }} />
-          <button className="cp-primary" onClick={close}>Back to review</button>
+          <button className="cp-primary" onClick={close}>{mode === 'review' ? 'Back to review' : 'Close'}</button>
         </div>
+        )}
       </aside>
     </div>
   );
