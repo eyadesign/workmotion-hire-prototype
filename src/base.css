@@ -223,3 +223,5 @@ body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:#00234B;backgro
 .f-pk-ring{width:22px;height:22px;border-radius:50%;border:3px solid #C9D3DD;border-top-color:#007A5A;animation:fSpin .8s linear infinite}
 .f-pk-s[data-ok="true"]{color:#067647}.f-pk-s[data-ok="true"] .f-pk-ring{animation:none;border-color:#067647;background:#067647}
 @media(max-width:1100px){.f-app-shell{grid-template-columns:200px 1fr}.f-trust{display:none}}
+/* Printing a page directly (Ctrl+P): hide prototype chrome */
+@media print{.demo-bar,.preview-bar{display:none!important}}

@@ -26,6 +26,7 @@ export default function AnaView() {
   const [open, setOpen] = useState(() => ITEMS.find((it) => !init().done[it.k])?.k || null);
   const [err, setErr] = useState({});
   const [reading, setReading] = useState(false);
+  const [printing, setPrinting] = useState(false);
   const signed = store.get().anaSigned;
   const [, force] = useState(0);
   const t = terms();
@@ -70,7 +71,7 @@ export default function AnaView() {
                 </ol>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button className="ana-ghost" onClick={() => setReading(true)}>Read your signed contract</button>
-                  <button className="ana-ghost" onClick={() => setReading(true)}>Download a copy</button>
+                  <button className="ana-ghost" onClick={() => { setPrinting(true); setReading(true); }}>Download a copy</button>
                 </div>
               </div>
             ) : (
@@ -150,7 +151,8 @@ export default function AnaView() {
           mode={signed ? 'signed' : all ? 'sign' : 'read'}
           signer={v.name || 'Ana Silva'}
           onSign={() => { store.set({ anaSigned: true, anaSignedAt: Date.now() }); force((n) => n + 1); }}
-          onClose={() => setReading(false)}
+          autoPrint={printing}
+          onClose={() => { setReading(false); setPrinting(false); }}
         />
       ) : null}
     </div>

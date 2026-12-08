@@ -8,10 +8,12 @@ const M = ({ children }) => <mark style={{ background: '#FFF1C2', color: '#00234
 
 // The contract Lina can read before sending: plain summary on every section, her agreed values highlighted.
 // Print only the contract, in a clean document of its own.
-function printContract(root) {
+export function printContract(root, signedBy) {
   if (!root) return;
   const head = root.querySelector('.cp-head h2')?.textContent || 'Employment contract';
-  const body = root.querySelector('.cp-body')?.innerHTML || '';
+  const src = root.querySelector('.cp-body'); const clone = src ? src.cloneNode(true) : null;
+  if (clone && signedBy) clone.querySelectorAll('.cp-endnote').forEach((n) => n.remove());
+  const body = clone ? clone.innerHTML : '';
   const css = `body{font-family:Geist,system-ui,sans-serif;color:#00234B;margin:40px 48px}h1{font-size:24px;margin:0 0 4px}p.sub{color:#5A6487;margin:0 0 20px;font-size:13px}
   .cp-sec{display:flex;gap:14px;padding:16px 0;border-top:1px solid #E3E8EE;break-inside:avoid}.cp-sec:first-child{border-top:0}
   .cp-n{width:26px;height:26px;border-radius:50%;background:#F2F6F5;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
@@ -23,12 +25,12 @@ function printContract(root) {
   document.body.appendChild(f);
   const d = f.contentDocument;
   d.open();
-  d.write(`<!doctype html><html><head><meta charset="utf-8"><title>${head}</title><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body><h1>${head}</h1><p class="sub">Northwind Labs · via WorkMotion · Portuguese law · English version</p>${body}</body></html>`);
+  d.write(`<!doctype html><html><head><meta charset="utf-8"><title>${head}</title><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body><h1>${head}</h1><p class="sub">Northwind Labs · via WorkMotion · Portuguese law · English version</p>${body}${signedBy ? `<div style="margin-top:28px;padding-top:16px;border-top:2px solid #00234B;font-size:13px"><div style="font:italic 22px Georgia,serif">${signedBy}</div>Signed electronically by ${signedBy} on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Countersigned by Northwind Labs and WorkMotion.</div>` : ''}</body></html>`);
   d.close();
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 1000); }, 500);
 }
 
-export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana Silva', onSign }) {
+export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana Silva', onSign, autoPrint }) {
   const t = terms();
   const [lang, setLang] = useState('en');
   const [closing, setClosing] = useState(false);
@@ -40,6 +42,7 @@ export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana 
   const close = () => { setClosing(true); setTimeout(onClose, 260); };
   useEffect(() => {
     ref.current && ref.current.focus();
+    if (autoPrint) setTimeout(() => printContract(ref.current, mode === 'signed' ? signer : ''), 300);
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     const k = (e) => { if (e.key === 'Escape') close(); };
@@ -96,7 +99,7 @@ export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana 
               </div>
             </section>
           ))}
-          <div className="muted" style={{ borderTop: '1px solid #EEF1F5', padding: '16px 0 8px', fontSize: 13 }}>{mode === 'signed' || justSigned ? <>Signed electronically by {signer}. Countersigned by Northwind Labs and WorkMotion.</> : 'Ana sees the same text in English and Portuguese, and signs the Portuguese version.'}</div>
+          <div className="muted cp-endnote" style={{ borderTop: '1px solid #EEF1F5', padding: '16px 0 8px', fontSize: 13 }}>{mode === 'signed' || justSigned ? <>Signed electronically by {signer}. Countersigned by Northwind Labs and WorkMotion.</> : 'Ana sees the same text in English and Portuguese, and signs the Portuguese version.'}</div>
         </div>
         {mode === 'sign' && !justSigned ? (
           <div className="cp-sign">
@@ -114,7 +117,7 @@ export default function ContractPanel({ onClose, mode = 'review', signer = 'Ana 
           </div>
         ) : (
         <div className="cp-foot">
-          <button className="cp-ghost" onClick={() => printContract(ref.current)}><Ic s={15} d='<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>' />Download PDF</button>
+          <button className="cp-ghost" onClick={() => printContract(ref.current, mode === 'signed' || justSigned ? signer : '')}><Ic s={15} d='<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>' />Download PDF</button>
           <span style={{ flex: 1 }} />
           <button className="cp-primary" onClick={close}>{mode === 'review' ? 'Back to review' : 'Close'}</button>
         </div>
