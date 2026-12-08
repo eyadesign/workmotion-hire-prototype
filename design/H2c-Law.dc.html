@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legal minimums</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:#00234B;background:#F2F6F5}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.muted{color:#5A6487}
+.ibtn{width:36px;height:36px;border-radius:50%;border:0;background:#F2F6F5;color:#00234B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.ibtn:hover{background:#E6ECEB}
+.step{display:inline-flex;align-items:center;gap:4px;background:#F6F8FA;border:1px solid #DDE2EA;border-radius:99px;padding:3px}
+.step button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#00234B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 2px rgba(0,35,75,.08)}
+.step button:disabled{background:transparent;color:#B8C1CF;box-shadow:none;cursor:not-allowed}
+.sec{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5A6487;padding:18px 0 4px}
+a{color:#00826E}a:hover{color:#006B5A}
+
+/* interaction states */
+.btn:not([disabled]):hover{background:#006B5A !important;color:#fff !important}
+a.btn:hover{color:#fff !important}
+.btn:not([disabled]):active{background:#005A4C !important}
+.ghost:hover{background:#EEF3F2 !important;border-color:#AEBCC9 !important;color:#00234B !important}
+.pill:hover{color:#00234B}
+nav .pill:hover{background:#E3EBEA}
+nav .pill[style*="#064946"]:hover{background:#0A5A56 !important;color:#fff !important}
+button:not([disabled]):not(.btn):hover{filter:brightness(.95)}
+button[role="radio"][aria-checked="false"]:hover,button[role="tab"][aria-selected="false"]:hover,button[aria-pressed="false"]:hover{background:rgba(0,35,75,.08) !important;filter:none}
+a:not(.btn):not(.ghost):not(.pill):hover{color:#005A4C;text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #00826E;outline-offset:2px}
+
+/* disabled state: neutral, never tinted */
+button:disabled,button[disabled],.btn[disabled]{background:#EDEFF2 !important;color:#9AA1AC !important;border-color:#E2E5EA !important;box-shadow:none !important;cursor:not-allowed !important;filter:none !important;opacity:1 !important}
+button:disabled svg,button[disabled] svg{stroke:currentColor}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;min-height:900px;overflow:hidden">
+<dc-import name="H2-Review" hint-size="100%,900px"></dc-import>
+
+<aside aria-label="Legal minimums in Portugal" style="position: absolute; top: 0; bottom: 0; left: {{ left }}px; width: {{ panelW }}px; background: #fff; box-shadow: {{ shadow }}; transition: {{ tr }}; display: flex; flex-direction: column; z-index: 30; height: 900px">
+<div style="padding:16px 20px 14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #EEF1F5">
+<div style="display:flex;align-items:center;gap:8px">
+<button class="ibtn" aria-label="Drag to move the panel" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="cursor:{{ grab }};touch-action:none;background:transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+<span class="chip" style="background:#E6F3F1;color:#006B5A">Portuguese law</span>
+<span style="flex:1"></span>
+<button class="ibtn" onClick="{{ swap }}" aria-label="{{ swapLabel }}" title="{{ swapLabel }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></button>
+<a class="ibtn" href="H2-Review.dc.html" aria-label="Close panel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a>
+</div>
+<h2 style="margin:4px 0 0;font-size:22px;font-weight:600;letter-spacing:-.3px">Legal minimums</h2>
+<p class="muted" style="margin:0;font-size:14px;line-height:1.5">Terms the law sets a floor for. Leave and probation are in "Recommended for Ana".</p>
+</div>
+
+<div style="flex:1;overflow:auto;padding:0 20px 8px">
+<div class="sec">You can change</div>
+<div style="padding:16px 0;border-top:1px solid #EEF1F5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="padding-top:6px"><div style="font-size:15px;font-weight:600">Working week</div><div class="muted" style="font-size:13px;margin-top:2px;max-width:190px">Legal maximum 40 hours</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none"><div class="step" role="group" aria-label="Working week"><button onClick="{{ decH }}" disabled="{{ minH }}" aria-label="Fewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span style="min-width:74px;text-align:center;font-size:15px;font-weight:600">{{ hours }} hrs</span><button onClick="{{ incH }}" disabled="{{ maxH }}" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><div style="font-size:12px;font-weight:500;color:{{ hoursTone }};text-align:center;white-space:nowrap">{{ hoursNote }}</div></div></div>
+<div style="padding:16px 0;border-top:1px solid #EEF1F5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="padding-top:6px"><div style="font-size:15px;font-weight:600">Extra days off</div><div class="muted" style="font-size:13px;margin-top:2px;max-width:190px">On top of 13 public holidays</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none"><div class="step" role="group" aria-label="Extra days off"><button onClick="{{ decX }}" disabled="{{ minX }}" aria-label="Fewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span style="min-width:74px;text-align:center;font-size:15px;font-weight:600">{{ extra }} days</span><button onClick="{{ incX }}" disabled="{{ maxX }}" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><div style="font-size:12px;font-weight:500;color:{{ extraTone }};text-align:center;white-space:nowrap">{{ extraNote }}</div></div></div>
+<div style="padding:16px 0;border-top:1px solid #EEF1F5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="padding-top:6px"><div style="font-size:15px;font-weight:600">Salary payments a year</div><div class="muted" style="font-size:13px;margin-top:2px;max-width:190px">12 months plus summer and Christmas pay</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none"><div role="radiogroup" aria-label="Salary payments" style="display:flex;background:#F6F8FA;border:1px solid #DDE2EA;border-radius:99px;padding:3px">
+<button role="radio" aria-checked="{{ is14 }}" onClick="{{ set14 }}" style="border:0;border-radius:99px;padding:7px 12px;font:500 13px Geist,sans-serif;cursor:pointer;background:{{ bg14 }};color:{{ fg14 }}">14</button>
+<button role="radio" aria-checked="{{ is12 }}" onClick="{{ set12 }}" style="border:0;border-radius:99px;padding:7px 12px;font:500 13px Geist,sans-serif;cursor:pointer;background:{{ bg12 }};color:{{ fg12 }}">12</button>
+</div><div style="font-size:12px;font-weight:500;color:{{ payTone }};text-align:center;white-space:nowrap">{{ payNote }}</div></div></div>
+<div class="sec">Fixed by law</div>
+<div style="padding:14px 0;border-top:1px solid #EEF1F5;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:15px;font-weight:600">Employer social security</div><div class="muted" style="font-size:13px;margin-top:2px">Set by the state, in your cost</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:600">About 23.75%</div><span class="chip" style="background:#EEF1F5;color:#5A6487;margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Fixed</span></div></div>
+<div style="padding:14px 0;border-top:1px solid #EEF1F5;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:15px;font-weight:600">Work accident insurance</div><div class="muted" style="font-size:13px;margin-top:2px">Required for every employee</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:600">Included</div><span class="chip" style="background:#EEF1F5;color:#5A6487;margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Fixed</span></div></div>
+</div>
+
+<div style="padding:14px 20px 18px;border-top:1px solid #EEF1F5;display:flex;flex-direction:column;gap:12px;background:{{ footBg }}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span role="status" style="font-size:13.5px;font-weight:{{ statusWeight }};color:{{ statusColor }}">{{ statusText }}</span>
+<div style="display:flex;gap:8px;align-items:center">
+<sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button onClick="{{ discard }}" style="border:1px solid #DDE2EA;background:#fff;color:#00234B;border-radius:99px;padding:9px 16px;font:500 13.5px Geist,sans-serif;cursor:pointer">Discard</button></sc-if>
+<button onClick="{{ save }}" disabled="{{ clean }}" style="border:0;border-radius:99px;padding:10px 18px;font:600 13.5px Geist,sans-serif;cursor:{{ saveCursor }};background:{{ saveBg }};color:#fff">Save changes</button>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="muted" style="font-size:12px">Reviewed by WorkMotion legal · Nov 2026</span><a href="#" style="font-size:13px;font-weight:600">Something else? Ask an expert</a></div>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) {
+  super(p);
+  this.state = { side: 'right', dx: 0, dragging: false, w: 1440, leave: 25, hours: 40, extra: 0, pay: 14, base: { leave: 25, hours: 40, extra: 0, pay: 14 }, saved: false };
+  this.root = null;
+}
+componentDidMount() {
+  this.measure();
+  if (typeof ResizeObserver !== 'undefined' && this.root) {
+    this.ro = new ResizeObserver(() => this.measure());
+    this.ro.observe(this.root);
+  }
+}
+componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+measure() {
+  const w = this.root ? this.root.offsetWidth : 1440;
+  if (w && w !== this.state.w) this.setState({ w: w });
+}
+renderVals() {
+  const s = this.state, W = 440;
+  const pw = Math.min(W, s.w);
+  const base = s.side === 'right' ? s.w - pw : 0;
+  const left = Math.max(0, Math.min(s.w - pw, base + s.dx));
+  const ok = '#067647', mut = '#5A6487', warn = '#B54708';
+  const L = s.leave, H = s.hours, X = s.extra;
+  const ks = ['hours', 'extra', 'pay'];
+  const n = ks.filter((k) => s[k] !== s.base[k]).length;
+  const dirty = n > 0;
+  return {
+    dirty: dirty, clean: !dirty,
+    statusText: dirty ? (n === 1 ? '1 unsaved change' : n + ' unsaved changes') : (s.saved ? 'Saved to Ana\'s draft' : 'No changes yet'),
+    statusColor: dirty ? '#B54708' : (s.saved ? ok : mut), statusWeight: dirty ? 600 : 500,
+    footBg: dirty ? '#FFFAEB' : '#fff',
+    saveBg: dirty ? '#00826E' : '#C9D3DD', saveCursor: dirty ? 'pointer' : 'not-allowed',
+    save: () => this.setState({ base: { leave: s.leave, hours: s.hours, extra: s.extra, pay: s.pay }, saved: true }),
+    discard: () => this.setState({ leave: s.base.leave, hours: s.base.hours, extra: s.base.extra, pay: s.base.pay }),
+    rootRef: (el) => { this.root = el; },
+    panelW: pw, left: left,
+    shadow: s.side === 'right' ? '-1px 0 0 #DDE2EA, -24px 0 48px rgba(0,35,75,.12)' : '1px 0 0 #DDE2EA, 24px 0 48px rgba(0,35,75,.12)',
+    tr: s.dragging ? 'none' : 'left .28s cubic-bezier(.2,.8,.2,1)',
+    grab: s.dragging ? 'grabbing' : 'grab',
+    swapLabel: s.side === 'right' ? 'Move panel to the left' : 'Move panel to the right',
+    swap: () => this.setState({ side: s.side === 'right' ? 'left' : 'right', dx: 0 }),
+    down: (e) => { this.startX = e.clientX; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.setState({ dragging: true, dx: 0 }); },
+    move: (e) => { if (!this.state.dragging) return; this.setState({ dx: e.clientX - this.startX }); },
+    up: () => {
+      if (!this.state.dragging) return;
+      const st = this.state, p = Math.min(W, st.w);
+      const b = st.side === 'right' ? st.w - p : 0;
+      const center = b + st.dx + p / 2;
+      this.setState({ dragging: false, dx: 0, side: center < st.w / 2 ? 'left' : 'right' });
+    },
+    leave: L, decL: () => this.setState({ leave: Math.max(22, L - 1), saved: false }), incL: () => this.setState({ leave: Math.min(40, L + 1), saved: false }),
+    minL: L <= 22, maxL: L >= 40,
+    leaveNote: L > 22 ? (L - 22) + ' above minimum' : 'Legal minimum', leaveTone: L > 22 ? ok : mut,
+    hours: H, decH: () => this.setState({ hours: Math.max(20, H - 1), saved: false }), incH: () => this.setState({ hours: Math.min(40, H + 1), saved: false }),
+    minH: H <= 20, maxH: H >= 40,
+    hoursNote: H < 40 ? (40 - H) + ' below maximum' : 'Legal maximum', hoursTone: H < 40 ? ok : mut,
+    extra: X, decX: () => this.setState({ extra: Math.max(0, X - 1), saved: false }), incX: () => this.setState({ extra: Math.min(10, X + 1), saved: false }),
+    minX: X <= 0, maxX: X >= 10,
+    extraNote: X > 0 ? (13 + X) + ' days off in total' : 'Public holidays only', extraTone: X > 0 ? ok : mut,
+    is14: s.pay === 14, is12: s.pay === 12,
+    set14: () => this.setState({ pay: 14, saved: false }), set12: () => this.setState({ pay: 12, saved: false }),
+    bg14: s.pay === 14 ? '#00234B' : 'transparent', fg14: s.pay === 14 ? '#fff' : '#00234B',
+    bg12: s.pay === 12 ? '#00234B' : 'transparent', fg12: s.pay === 12 ? '#fff' : '#00234B',
+    payNote: s.pay === 12 ? 'Needs Ana to agree' : 'Standard in Portugal',
+    payTone: s.pay === 12 ? warn : mut
+  };
+}
+}
+</script>
+</body>
+</html>

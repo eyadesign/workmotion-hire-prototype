@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hires</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:#00234B;background:#F2F6F5}
+.card{background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(0,35,75,.05),0 8px 24px rgba(0,35,75,.04)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:500;color:#5A6487;text-decoration:none;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#00826E;color:#fff;border:0;border-radius:99px;padding:13px 22px;font:600 15px Geist,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#006B5A;color:#fff}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #DDE2EA;background:#fff;color:#00234B;border-radius:99px;padding:11px 18px;font:500 14px Geist,sans-serif;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.law{background:#E6F3F1;color:#006B5A}.co{background:#EFF4FF;color:#1D5BD8}.mk{background:#EEF1F5;color:#5A6487}
+.muted{color:#5A6487}
+a{color:#00826E}a:hover{color:#006B5A}
+
+/* interaction states */
+.btn:not([disabled]):hover{background:#006B5A !important;color:#fff !important}
+a.btn:hover{color:#fff !important}
+.btn:not([disabled]):active{background:#005A4C !important}
+.ghost:hover{background:#EEF3F2 !important;border-color:#AEBCC9 !important;color:#00234B !important}
+.pill:hover{color:#00234B}
+nav .pill:hover{background:#E3EBEA}
+nav .pill[style*="#064946"]:hover{background:#0A5A56 !important;color:#fff !important}
+button:not([disabled]):not(.btn):hover{filter:brightness(.95)}
+button[role="radio"][aria-checked="false"]:hover,button[role="tab"][aria-selected="false"]:hover,button[aria-pressed="false"]:hover{background:rgba(0,35,75,.08) !important;filter:none}
+a:not(.btn):not(.ghost):not(.pill):hover{color:#005A4C;text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #00826E;outline-offset:2px}
+
+/* disabled state: neutral, never tinted */
+button:disabled,button[disabled],.btn[disabled]{background:#EDEFF2 !important;color:#9AA1AC !important;border-color:#E2E5EA !important;box-shadow:none !important;cursor:not-allowed !important;filter:none !important;opacity:1 !important}
+button:disabled svg,button[disabled] svg{stroke:currentColor}
+</style>
+</helmet>
+<div style="min-height:900px;box-sizing:border-box;padding:24px 32px 32px;display:flex;flex-direction:column;gap:24px">
+<header ref="{{ hdrRef }}" style="position:sticky;top:0;z-index:10;margin:-24px -32px 0;padding:{{ hdrPad }};background:{{ hdrBg }};backdrop-filter:{{ hdrBlur }};-webkit-backdrop-filter:{{ hdrBlur }};border-bottom:1px solid {{ hdrLine }};box-shadow:{{ hdrShadow }};transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,padding .2s ease;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="/_blob/cf24d774401582c2c4da5be10797880c" alt="WorkMotion" style="height:34px;width:auto;display:block">
+</div>
+<nav style="display:flex;gap:6px;flex-wrap:wrap;background:{{ chromeBg }};border-radius:99px;padding:5px;transition:background .2s ease" aria-label="Main">
+<a class="pill" href="#">Home</a><a class="pill" href="#">People</a><a class="pill" href="H0-Hires.dc.html" style="background:#064946;color:#fff">Hires</a><a class="pill" href="#">Payroll</a><a class="pill" href="#">Documents</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<button class="pill" style="border:0;width:42px;height:42px;padding:0;justify-content:center;background:{{ chromeBg }};transition:background .2s ease" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00234B" stroke-width="1.8" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></button>
+<div style="width:42px;height:42px;border-radius:50%;background:#E6F3F1;display:flex;align-items:center;justify-content:center;font-weight:600;color:#006B5A">LH</div>
+</div>
+</header>
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1320px;width:100%;margin:0 auto">
+<div><h1 style="margin:0;font-size:40px;font-weight:600;letter-spacing:-.8px">Hires</h1><div class="muted" style="font-size:15px;margin-top:6px">Everyone you're hiring abroad, and what each hire needs next.</div></div>
+<a class="btn" href="H1-Start.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New hire</a>
+</div>
+
+<div style="max-width:1320px;width:100%;margin:0 auto;background:#fff;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 0 0 1px #DDE2EA;box-sizing:border-box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></svg>
+<span style="flex:1;min-width:240px;font-size:14px"><strong>Lucía Gómez's contract is a draft.</strong> <span class="muted">Saved 2 days ago at Terms, step 2 of 3.</span></span>
+<a class="ghost" href="H2-Review.dc.html" style="padding:8px 16px;font-size:13.5px">Continue where you left off</a>
+</div>
+
+<div style="max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#B54708"></span>Needs you</span><span style="font-size:30px;font-weight:600;letter-spacing:-.6px">{{ nyou }}</span></div><div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#1D5BD8"></span>Waiting on others</span><span style="font-size:30px;font-weight:600;letter-spacing:-.6px">{{ nothers }}</span></div><div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#8A94AD"></span>Drafts</span><span style="font-size:30px;font-weight:600;letter-spacing:-.6px">{{ ndraft }}</span></div><div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#067647"></span>Active</span><span style="font-size:30px;font-weight:600;letter-spacing:-.6px">{{ nactive }}</span></div>
+</div>
+
+<div class="card" style="max-width:1320px;width:100%;margin:0 auto;box-sizing:border-box;overflow:hidden">
+<div role="tablist" aria-label="Filter hires" style="display:flex;gap:4px;padding:14px 18px;flex-wrap:wrap"><button role="tab" aria-selected="{{ tallOn }}" onClick="{{ tall }}" style="border:0;border-radius:99px;padding:8px 14px;font:500 13.5px Geist,sans-serif;cursor:pointer;background:{{ tallBg }};color:{{ tallFg }};display:inline-flex;align-items:center;gap:6px">All<span style="font-size:12px;opacity:.75">{{ nall }}</span></button><button role="tab" aria-selected="{{ tyouOn }}" onClick="{{ tyou }}" style="border:0;border-radius:99px;padding:8px 14px;font:500 13.5px Geist,sans-serif;cursor:pointer;background:{{ tyouBg }};color:{{ tyouFg }};display:inline-flex;align-items:center;gap:6px">Needs you<span style="font-size:12px;opacity:.75">{{ nyou }}</span></button><button role="tab" aria-selected="{{ tothersOn }}" onClick="{{ tothers }}" style="border:0;border-radius:99px;padding:8px 14px;font:500 13.5px Geist,sans-serif;cursor:pointer;background:{{ tothersBg }};color:{{ tothersFg }};display:inline-flex;align-items:center;gap:6px">Waiting on others<span style="font-size:12px;opacity:.75">{{ nothers }}</span></button><button role="tab" aria-selected="{{ tdraftOn }}" onClick="{{ tdraft }}" style="border:0;border-radius:99px;padding:8px 14px;font:500 13.5px Geist,sans-serif;cursor:pointer;background:{{ tdraftBg }};color:{{ tdraftFg }};display:inline-flex;align-items:center;gap:6px">Drafts<span style="font-size:12px;opacity:.75">{{ ndraft }}</span></button><button role="tab" aria-selected="{{ tactiveOn }}" onClick="{{ tactive }}" style="border:0;border-radius:99px;padding:8px 14px;font:500 13.5px Geist,sans-serif;cursor:pointer;background:{{ tactiveBg }};color:{{ tactiveFg }};display:inline-flex;align-items:center;gap:6px">Active<span style="font-size:12px;opacity:.75">{{ nactive }}</span></button></div>
+<div style="overflow-x:auto">
+<div style="min-width:980px">
+<div class="muted" style="display:grid;grid-template-columns:minmax(220px,2.2fr) minmax(130px,1.2fr) minmax(130px,1.1fr) minmax(160px,1.6fr) minmax(100px,.9fr) 120px;gap:14px;padding:10px 22px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#F6F8FA">
+<span>Person</span><span>Country</span><span>Status</span><span>Next step</span><span>Start</span><span></span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:minmax(220px,2.2fr) minmax(130px,1.2fr) minmax(130px,1.1fr) minmax(160px,1.6fr) minmax(100px,.9fr) 120px;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid #EEF1F5">
+<div style="display:flex;align-items:center;gap:12px;min-width:0"><div style="width:38px;height:38px;border-radius:50%;background:#E6F3F1;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#006B5A;flex:none">{{ r.i }}</div><div style="min-width:0"><div style="font-weight:600;font-size:15px">{{ r.name }}</div><div class="muted" style="font-size:13px">{{ r.role }}</div></div></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:14px">{{ r.country }}<sc-if value="{{ r.isPT }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Portugal" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="12" height="20" fill="#046A38"/><rect x="12" width="18" height="20" fill="#DA291C"/><circle cx="12" cy="10" r="4.4" fill="none" stroke="#FFE900" stroke-width="1.4"/><path d="M10.2 7.4h3.6v3.4a1.8 1.8 0 0 1-3.6 0z" fill="#fff" stroke="#DA291C" stroke-width=".7"/></svg></span></sc-if><sc-if value="{{ r.isES }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Spain" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span></sc-if><sc-if value="{{ r.isPL }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Poland" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/></svg></span></sc-if><sc-if value="{{ r.isIT }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Italy" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg></span></sc-if><sc-if value="{{ r.isIE }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Ireland" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="10" height="20" fill="#169B62"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#FF883E"/></svg></span></sc-if><sc-if value="{{ r.isNL }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Flag of Netherlands" style="display:inline-flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,35,75,.12);flex:none"><svg width="100%" height="100%" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="7" fill="#AE1C28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468B"/></svg></span></sc-if></div>
+<div><span class="chip" style="background:{{ r.bg }};color:{{ r.fg }}"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.fg }}"></span>{{ r.st }}</span></div>
+<div style="font-size:14px">{{ r.next }}<div class="muted" style="font-size:12px;margin-top:2px">Updated {{ r.upd }}</div></div>
+<div style="font-size:14px">{{ r.start }}</div>
+<div style="text-align:right"><a href="{{ r.href }}" style="display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:8px 14px;font:500 13px Geist,sans-serif;text-decoration:none;background:{{ r.ctaBg }};color:{{ r.ctaFg }};border:1px solid {{ r.ctaLine }}">{{ r.cta }}</a></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'all' }; }
+componentDidMount() {
+  this._onScroll = (e) => {
+    const t = e && e.target;
+    let y = window.scrollY || (document.scrollingElement ? document.scrollingElement.scrollTop : 0) || 0;
+    if (t && t.nodeType === 1 && this._hdr && t.contains(this._hdr)) y = t.scrollTop;
+    const sc = y > 8;
+    if (sc !== !!(this.state && this.state._sc)) this.setState({ _sc: sc });
+  };
+  window.addEventListener('scroll', this._onScroll, true);
+}
+componentWillUnmount() { if (this._onScroll) window.removeEventListener('scroll', this._onScroll, true); }
+renderVals() {
+  const v = this._rv() || {};
+  const sc = !!(this.state && this.state._sc);
+  return Object.assign(v, {
+    hdrRef: (el) => { this._hdr = el; },
+    hdrBg: sc ? 'rgba(255,255,255,.92)' : 'transparent',
+    hdrBlur: sc ? 'blur(12px)' : 'none',
+    hdrLine: sc ? '#E3E8EE' : 'transparent',
+    hdrShadow: sc ? '0 6px 20px rgba(0,35,75,.06)' : 'none',
+    hdrPad: sc ? '12px 32px' : '24px 32px 0',
+    chromeBg: sc ? '#F2F6F5' : '#fff'
+  });
+}
+_rv() {
+  const all = [{"i": "AS", "name": "Ana Silva", "role": "Senior Backend Engineer", "c": "PT", "country": "Portugal", "st": "Waiting on Ana", "grp": "others", "next": "Signs by 25 Jan", "start": "1 Mar 2027", "upd": "2 min ago", "href": "H5-Timeline.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LG", "name": "Lucía Gómez", "role": "Product Designer", "c": "ES", "country": "Spain", "st": "Draft", "grp": "draft", "next": "Terms · step 2 of 3", "start": "Apr 2027", "upd": "2 days ago", "href": "H2-Review.dc.html", "cta": "Continue", "bg": "#EEF1F5", "fg": "#5A6487"}, {"i": "PN", "name": "Piotr Nowak", "role": "QA Engineer", "c": "PL", "country": "Poland", "st": "Needs you", "grp": "you", "next": "Pay the deposit", "start": "15 Feb 2027", "upd": "1 hour ago", "href": "H5-Timeline.dc.html", "cta": "Pay deposit", "bg": "#FFFAEB", "fg": "#B54708"}, {"i": "SR", "name": "Sofia Rossi", "role": "Marketing Lead", "c": "IT", "country": "Italy", "st": "With an expert", "grp": "others", "next": "Non-compete check", "start": "1 Apr 2027", "upd": "Yesterday", "href": "H3-Wrong.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "LB", "name": "Liam Byrne", "role": "Sales Manager", "c": "IE", "country": "Ireland", "st": "Scheduled", "grp": "others", "next": "Email goes out 20 Jan", "start": "3 Mar 2027", "upd": "Today", "href": "H5-Scheduled.dc.html", "cta": "View", "bg": "#EFF4FF", "fg": "#1D5BD8"}, {"i": "ED", "name": "Emma de Vries", "role": "Data Analyst", "c": "NL", "country": "Netherlands", "st": "Active", "grp": "active", "next": "Started 4 Nov 2026", "start": "4 Nov 2026", "upd": "Last week", "href": "#", "cta": "View", "bg": "#ECFDF3", "fg": "#067647"}];
+  const tab = this.state.tab;
+  const v = {};
+  ['all', 'you', 'others', 'draft', 'active'].forEach((k) => {
+    const on = tab === k; v['t' + k] = () => this.setState({ tab: k }); v['t' + k + 'On'] = on;
+    v['t' + k + 'Bg'] = on ? '#00234B' : 'transparent'; v['t' + k + 'Fg'] = on ? '#fff' : '#00234B';
+    v['n' + k] = k === 'all' ? all.length : all.filter((r) => r.grp === k).length;
+  });
+  v.rows = all.filter((r) => tab === 'all' || r.grp === tab).map((r) => {
+    const strong = r.grp === 'you' || r.grp === 'draft';
+    const o = Object.assign({}, r, { ctaBg: strong ? '#00826E' : '#fff', ctaFg: strong ? '#fff' : '#00234B', ctaLine: strong ? '#00826E' : '#DDE2EA' });
+    ['PT', 'ES', 'PL', 'IT', 'IE', 'NL'].forEach((c) => { o['is' + c] = r.c === c; });
+    return o;
+  });
+  return v;
+}
+}
+</script>
+</body>
+</html>
