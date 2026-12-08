@@ -65,7 +65,7 @@ export default function App() {
       <Route path="/hires" element={<H0Hires />} />
       <Route path="/new" element={<Start />} />
       <Route path="/new/candidates" element={<Persist id="candidates" omit={['_sc']}><H1bStartSeveral /></Persist>} />
-      <Route path="/hire/ana/terms" element={<><DescribedNote /><PlaybookNote /><Persist id="terms" omit={['_sc', 'edit', 'why']}><H2Review /></Persist></>} />
+      <Route path="/hire/ana/terms" element={<><DescribedNote /><PlaybookNote /><Persist id="terms" omit={['_sc', 'edit', 'why', 'pbAsk']}><H2Review /></Persist></>} />
       <Route path="/hire/ana/terms/legal" element={<Persist id="legal" omit={['_sc', 'dx', 'dragging', 'w']}><H2cLaw /></Persist>} />
       <Route path="/hire/ana/terms/expert" element={<H3Wrong />} />
       <Route path="/hire/ana/review" element={<Review />} />

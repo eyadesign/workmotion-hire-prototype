@@ -18,7 +18,7 @@ export default function DemoBar() {
             <span>Hires in Portugal before Ana</span>
             <div role="radiogroup" aria-label="Hires in Portugal before Ana" className="demo-seg">
               {[['first', 'None'], ['second', '1'], ['many', '14']].map(([k, l]) => (
-                <button key={k} role="radio" aria-checked={(store.get().experience || 'first') === k} onClick={() => { const sc = { ...store.get().screens }; delete sc.terms; delete sc.review; store.set({ experience: k, screens: sc, expert: 'none' }); setOpen(false); nav('/new'); }}>{l}</button>
+                <button key={k} role="radio" aria-checked={(store.get().experience || 'first') === k} onClick={() => { const sc = { ...store.get().screens }; delete sc.terms; delete sc.review; store.set({ experience: k, screens: sc, expert: 'none', playbook: k === 'first' ? null : store.get().playbook }); setOpen(false); nav('/new'); }}>{l}</button>
               ))}
             </div>
           </div>

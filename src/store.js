@@ -31,7 +31,8 @@ const HEALTH = { None: 0, Basic: 0, Plus: 0, Premium: 65 }; // Plus is the compa
 export const BUDGET = 95000;
 
 export function terms(src) {
-  const t = src || data.screens.terms || (data.experience && data.experience !== 'first' ? { pb: true, nc: 'manual', ncMonths: 6, ncPay: 50, bonusSet: true } : {});
+  const t = src || data.screens.terms || (data.experience && data.experience !== 'first' ? { pb: true, nc: 'manual', ncMonths: 6, ncPay: 50, bonusSet: true, ...(data.playbook || {}) } : {});
+  const pbSrc = (k, e, other) => (t.pb ? (e && !(t.pbSaved || {})[k] ? 'Just for Ana' : 'Your playbook') : (e ? 'Your choice' : other));
   const prob = t.prob ?? 180, plan = t.plan ?? 'Plus', leave = t.leave ?? 25, notice = t.notice ?? 'law', months = t.months ?? 3;
   const bonus = t.bonus ?? 'none', bonusAmt = t.bonusAmt ?? 5000;
   const nc = t.nc === 'manual' ? 'manual' : t.nc === 'playbook' ? 'approved' : data.expert === 'applied' ? 'approved' : (t.nc || 'none');
@@ -39,13 +40,13 @@ export function terms(src) {
   return {
     prob, plan, leave, notice, months, bonus, bonusAmt, nc, ncMonths, ncPay,
     probLabel: prob === 0 ? 'No probation' : prob + ' days',
-    probSrc: t.pending ? 'Expert checking' : (t.eP ? 'Your choice' : t.pb ? 'Your playbook' : 'Portuguese law'),
+    probSrc: t.pending ? 'Expert checking' : pbSrc('P', t.eP, 'Portuguese law'),
     planLabel: plan === 'None' ? 'None' : plan + ' plan',
-    planSrc: t.eH ? 'Your choice' : t.pb ? 'Your playbook' : 'Company profile',
-    leaveLabel: leave + ' days', leaveSrc: t.eL ? 'Your choice' : t.pb ? 'Your playbook' : 'Market practice',
+    planSrc: pbSrc('H', t.eH, 'Company profile'),
+    leaveLabel: leave + ' days', leaveSrc: pbSrc('L', t.eL, 'Market practice'),
     noticeLabel: notice === 'law' ? 'By length of service' : months + ' months',
     ncLabel: nc === 'manual' ? ncMonths + ' months · ' + ncPay + '% pay' : nc === 'approved' ? '6 months · 50% pay' : nc === 'no' ? 'None' : nc === 'sent' ? 'With an expert' : 'Not decided',
-    ncSrc: nc === 'manual' ? (t.pb && !t.ncChanged ? 'Your playbook' : 'Your choice') : t.nc === 'playbook' ? 'Your playbook' : nc === 'approved' ? 'Expert approved' : nc === 'no' ? 'Your choice' : nc === 'sent' ? 'Waiting for reply' : 'Needs you',
+    ncSrc: nc === 'manual' ? (t.pb ? (t.ncChanged && !(t.pbSaved || {}).NC ? 'Just for Ana' : 'Your playbook') : 'Your choice') : t.nc === 'playbook' ? 'Your playbook' : nc === 'approved' ? 'Expert approved' : nc === 'no' ? 'Your choice' : nc === 'sent' ? 'Waiting for reply' : 'Needs you',
     bonusLabel: bonus === 'add' ? '€' + Number(bonusAmt || 0).toLocaleString('en-US') : 'None',
     decisionsLeft: (t.bonusSet ? 0 : 1) + (nc === 'none' || nc === 'ask' ? 1 : 0),
     playbook: !!t.pb,
